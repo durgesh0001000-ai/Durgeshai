@@ -28,6 +28,65 @@ footer{text-align:center;color:#77819b;padding:25px}
 </head>
 <body>
 <header>✦ DURGESH AI</header>
+
+<section style="background:#111827;color:white;padding:20px;border-radius:16px;margin:20px 0">
+  <h2>🎬 DURGESH AI VIDEO STUDIO</h2>
+  <p>Create 3D cartoon and cinematic stories.</p>
+
+  <label>Choose Video Style</label>
+  <select id="videoStyle" style="width:100%;padding:12px;margin:10px 0">
+    <option>3D Cartoon</option>
+    <option>3D Horror</option>
+    <option>AI Cinematic</option>
+    <option>3D Educational</option>
+  </select>
+
+  <label>Story / Video Description</label>
+  <textarea id="videoStory" placeholder="Write your story here..." 
+  style="width:100%;height:120px;padding:12px;margin:10px 0"></textarea>
+
+  <label>Video Duration</label>
+  <select id="videoDuration" style="width:100%;padding:12px;margin:10px 0">
+    <option>30 Seconds</option>
+    <option>1 Minute</option>
+    <option>3 Minutes</option>
+  </select>
+
+  <button onclick="createVideoPlan()" 
+  style="width:100%;padding:15px;background:#657cff;color:white;border:0;border-radius:10px;font-weight:bold">
+  ✨ Create Video Plan
+  </button>
+
+  <div id="videoResult" style="margin-top:20px;white-space:pre-wrap"></div>
+</section>
+
+<script>
+function createVideoPlan(){
+  const style=document.getElementById("videoStyle").value;
+  const story=document.getElementById("videoStory").value.trim();
+  const duration=document.getElementById("videoDuration").value;
+  const result=document.getElementById("videoResult");
+
+  if(!story){
+    result.textContent="Please write your story first.";
+    return;
+  }
+
+  result.textContent=
+  "🎬 DURGESH AI VIDEO PLAN\n\n"+
+  "Style: "+style+"\n"+
+  "Duration: "+duration+"\n\n"+
+  "Your Story:\n"+story+
+  "\n\nNext production steps:\n"+
+  "1. Create consistent 3D characters.\n"+
+  "2. Divide story into scenes.\n"+
+  "3. Design backgrounds and camera shots.\n"+
+  "4. Animate characters.\n"+
+  "5. Add Hindi voice-over and sound.\n"+
+  "6. Render and export the video.\n\n"+
+  "Note: This is a video plan, not a generated video.";
+}
+</script>
 <main>
 <h1>Hello, I'm <span style="color:#8b9cff">DURGESH AI</span></h1>
 <p>Your Personal AI Assistant</p>
