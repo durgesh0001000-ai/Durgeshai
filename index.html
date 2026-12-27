@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DURGESH AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b14;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#111727;color:#8b9cff;font-size:24px;font-weight:bold}
+main{max-width:700px;margin:auto;padding:20px}
+h1{text-align:center;margin-top:35px}
+p{text-align:center;color:#aab1c5}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}
+.tool{background:#171f33;color:white;border:1px solid #394663;padding:18px;border-radius:12px}
+.chat{background:#141a2a;padding:15px;border-radius:14px}
+#messages{min-height:180px;max-height:350px;overflow:auto}
+.message{padding:12px;margin:10px 0;border-radius:10px;white-space:pre-wrap}
+.bot{background:#26334e}
+.user{background:#4057a0;margin-left:25px}
+.input{display:flex;gap:8px}
+input{flex:1;min-width:0;padding:13px;border-radius:9px;background:#080b14;color:white;border:1px solid #394663}
+button{cursor:pointer}
+.send{background:#657cff;color:white;border:0;border-radius:9px;padding:12px}
+footer{text-align:center;color:#77819b;padding:25px}
+</style>
+</head>
+<body>
+<header>✦ DURGESH AI</header>
+<main>
+<h1>Hello, I'm <span style="color:#8b9cff">DURGESH AI</span></h1>
+<p>Your Personal AI Assistant</p>
+
+<div class="tools">
+<button class="tool" onclick="choose('Chat AI')">💬 Chat AI</button>
+<button class="tool" onclick="choose('Study AI')">📚 Study AI</button>
+<button class="tool" onclick="choose('Creative AI')">✍️ Creative AI</button>
+<button class="tool" onclick="choose('Video AI')">🎬 Video AI</button>
+</div>
+
+<div class="chat">
+<div id="messages">
+<div class="message bot">Namaste! Welcome to DURGESH AI. My AI connection will be added next.</div>
+</div>
+<div class="input">
+<input id="userInput" placeholder="Message DURGESH AI..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button class="send" onclick="sendMessage()">Send</button>
+</div>
+</div>
+</main>
+<footer>DURGESH AI · Version 1.0</footer>
+
+<script>
+let mode="Chat AI";
+function addMessage(text,type){
+let box=document.getElementById("messages");
+let div=document.createElement("div");
+div.className="message "+type;
+div.textContent=text;
+box.appendChild(div);
+box.scrollTop=box.scrollHeight;
+}
+function choose(name){
+mode=name;
+addMessage("Selected: "+name,"bot");
+}
+function sendMessage(){
+let input=document.getElementById("userInput");
+let text=input.value.trim();
+if(!text)return;
+addMessage(text,"user");
+input.value="";
+addMessage("I'm currently in demo mode. My AI brain will be connected in the next step.","bot");
+}
+</script>
+</body>
+</html>
